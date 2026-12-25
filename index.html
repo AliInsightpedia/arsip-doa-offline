@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsip Doa Offline</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Arsip Doa Offline</h1>
+      <p>Simpan teks, gambar & PDF doa — siap dibuka tanpa internet</p>
+    </div>
+    <span id="statusBadge" class="badge">Offline-Ready</span>
+  </header>
+
+  <main class="container">
+    <!-- FORM TAMBAH DOA -->
+    <section class="card">
+      <h2>+ Tambah / Upload Doa Baru</h2>
+      <form id="formDoa">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="judul">Judul Doa</label>
+            <input type="text" id="judul" placeholder="Contoh: Doa Sebelum Tidur" required />
+          </div>
+          <div class="form-group">
+            <label for="kategori">Kategori</label>
+            <select id="kategori">
+              <option value="Harian">Harian</option>
+              <option value="Sholat">Sholat & Dzikir</option>
+              <option value="Belajar">Belajar</option>
+              <option value="Perjalanan">Perjalanan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="isiTeks">Teks Doa (Opsional jika upload file)</label>
+          <textarea id="isiTeks" rows="3" placeholder="Ketik atau tempel teks doa / artinya di sini..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="fileInput">Upload File Gambar atau PDF (Opsional)</label>
+          <input type="file" id="fileInput" accept="image/*,application/pdf" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Simpan ke Arsip Offline</button>
+      </form>
+    </section>
+
+    <!-- PENCARIAN & FILTER -->
+    <section class="card">
+      <div class="toolbar">
+        <input type="text" id="cariDoa" placeholder="Cari judul atau isi doa..." oninput="renderDoa()" />
+        <select id="filterKategori" onchange="renderDoa()">
+          <option value="">Semua Kategori</option>
+          <option value="Harian">Harian</option>
+          <option value="Sholat">Sholat & Dzikir</option>
+          <option value="Belajar">Belajar</option>
+          <option value="Perjalanan">Perjalanan</option>
+          <option value="Lainnya">Lainnya</option>
+        </select>
+      </div>
+      <div id="daftarDoa" class="doa-list"></div>
+    </section>
+  </main>
+
+  <!-- MODAL LIHAT DOA -->
+  <div id="modalViewer" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="viewerTitle">Judul Doa</h3>
+        <button class="btn btn-danger btn-sm" onclick="tutupViewer()">Tutup</button>
+      </div>
+      <div id="viewerContent" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

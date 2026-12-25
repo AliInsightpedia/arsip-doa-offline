@@ -1,0 +1,289 @@
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --blue-soft: #eff6ff;
+  --red: #ef4444;
+  --red-dark: #dc2626;
+  --red-soft: #fef2f2;
+  --yellow: #facc15;
+  --yellow-dark: #eab308;
+  --yellow-soft: #fefce8;
+  --bg: #fffdf5;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #eff6ff 0%, #fffdf5 55%, #fef2f2 100%);
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* Header Cerah Biru + Aksen Kuning & Merah */
+.topbar {
+  background: linear-gradient(135deg, var(--blue) 0%, #3b82f6 70%, var(--red) 100%);
+  color: #fff;
+  padding: 1.35rem 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 5px solid var(--yellow);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22);
+}
+
+.topbar h1 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.topbar p {
+  font-size: 0.88rem;
+  color: #e0f2fe;
+}
+
+.badge {
+  background: var(--yellow);
+  color: #1e293b;
+  padding: 0.38rem 0.9rem;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Container Utama */
+.container {
+  max-width: 920px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 2.5rem;
+}
+
+/* Kartu Ramah & Bulat */
+.card {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-top: 5px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 1.4rem;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.07);
+}
+
+.card:nth-of-type(2) {
+  border-top-color: var(--yellow-dark);
+}
+
+.card h2 {
+  font-size: 1.12rem;
+  margin-bottom: 1rem;
+  color: var(--blue-dark);
+  font-weight: 800;
+}
+
+/* Form */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.form-group { margin-bottom: 0.9rem; }
+
+label {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.3rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.93rem;
+  background: #f8fafc;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* Tombol Cerah & Nyaman Diklik */
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 0.68rem 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-sm {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.82rem;
+  border-radius: 10px;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+}
+.btn-primary:hover { background: var(--blue-dark); }
+
+.btn-danger {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(239, 68, 68, 0.22);
+}
+.btn-danger:hover { background: var(--red-dark); }
+
+.btn-outline {
+  background: var(--yellow-soft);
+  border: 2px solid var(--yellow);
+  color: #1e293b;
+}
+
+/* Pencarian & Filter */
+.toolbar {
+  display: flex;
+  gap: 0.7rem;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+.toolbar input { flex: 2; min-width: 190px; }
+.toolbar select { flex: 1; min-width: 150px; }
+
+/* Item Daftar Doa */
+.doa-item {
+  border: 2px solid #e2e8f0;
+  border-left: 6px solid var(--blue);
+  border-radius: 14px;
+  padding: 0.95rem 1.05rem;
+  margin-bottom: 0.8rem;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.doa-item:nth-child(3n+2) {
+  border-left-color: var(--yellow-dark);
+}
+
+.doa-item:nth-child(3n+3) {
+  border-left-color: var(--red);
+}
+
+.doa-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+  border-color: #cbd5e1;
+}
+
+.doa-item strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.doa-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+  font-weight: 600;
+}
+
+.doa-actions { display: flex; gap: 0.45rem; }
+
+/* Modal Penampil Doa */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 3px solid var(--yellow);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+}
+
+.modal-head {
+  padding: 1rem 1.3rem;
+  background: var(--blue);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 1.3rem;
+  overflow-y: auto;
+  background: #fffdf5;
+}
+
+.modal-body pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 1.05rem;
+  background: #fff;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.modal-body img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+}
+
+.modal-body iframe {
+  width: 100%;
+  height: 65vh;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 600px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .topbar { padding: 1.15rem 1.2rem; }
+  .card { padding: 1.15rem; }
+}
